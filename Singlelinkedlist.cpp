@@ -27,4 +27,15 @@ class linkedList
         Node *nodebaru = new Node;
         nodebaru->noMhs = nim;
 
-        
+        if (start == NULL || nim <= start->noMhs)
+        {
+            if (start != NULL && nim == start->noMhs)
+            {
+                cout << "\nDuplikasi noMhs tidak diijinkan\n";
+                return;
+            }
+
+            nodebaru->next = start;
+            start = nodebaru;
+            return;
+        }
