@@ -114,3 +114,78 @@ class linkedList
         }
     }
 };
+
+int main()
+{
+    linkedList mhs;
+    int nim;
+    char ch;
+
+    do
+    {
+        cout << "\nMenu" << endl;
+        cout << "1. Menambah data ke dalam list" << endl;
+        cout << "2. Menghapus data dari dalam list" << endl;
+        cout << "3. Menampilkan semua data didalam list" << endl;
+        cout << "4. Mencari data dalam list" << endl;
+        cout << "5. keluar" << endl;
+
+        cout << "\nMasukkan pilihan (1-5): ";
+        cin >> ch;
+
+        switch (ch)
+        {
+            case '1':
+            mhs.addNode();
+            break;
+
+            case '2':
+            if (mhs.listEmpty())
+            {
+                cout << "\nlist kosong" << endl;
+                break;
+            }
+
+            cout << "\nkMasukkan no mahasiswa yang akan dihapus : ";
+            cin >> nim;
+
+            if (mhs.delNode(nim) == false)
+            cout << "\nData tidak ditemukan" << endl;
+            else
+            cout << "\nData dengan nomor mahasiswa " << nim << "berhasil dihapus\n";
+            break;
+
+            case '3':
+            mhs.traverse();
+            break;
+
+            case '4':
+            {
+                if (mhs.listEmpty())
+                {
+                    cout << "\nList kosong\n";
+                    break;
+                }
+
+                Node *previous, *current;
+                cout << "\nMasukkan no mahasiswa yang dicari: ";
+                cin >> nim;
+
+                if (mhs.searc(nim, previous, current) == false)
+                cout << "\nData tidak ditemukan\n";
+                else
+                {
+                    cout << "\nData ditemukan\n";
+                    cout << "Nim mahasiswa: " << current->noMhs << endl;
+                }
+                break;
+            }
+
+        case '5':
+            break;
+
+        default:
+            cout << "\nPilihan salah\n";
+            }
+
+   
