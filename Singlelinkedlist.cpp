@@ -10,3 +10,12 @@ class Node
 };
 
 class linkedList
+{
+    Node *start;
+
+    public:
+    linkedList()
+    {
+        start = NULL;
+    }
+   
