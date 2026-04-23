@@ -18,4 +18,13 @@ class linkedList
     {
         start = NULL;
     }
-   
+    void addNode()
+    {
+        int nim;
+        cout << "\nMasukkan nomor mahasiswa: ";
+        cin >> nim;
+
+        Node *nodebaru = new Node;
+        nodebaru->noMhs = nim;
+
+        
